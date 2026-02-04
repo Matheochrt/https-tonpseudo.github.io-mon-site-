@@ -1,0 +1,117 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(180deg,#ffccd5,#ffe6f0);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    padding: 40px 20px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 25px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 26px;
+}
+
+.boutons {
+    margin-top: 30px;
+}
+
+button {
+    font-size: 22px;
+    padding: 18px 30px;
+    margin: 15px;
+    border-radius: 20px;
+    border: none;
+}
+
+#oui {
+    background-color: #ff4d88;
+    color: white;
+}
+
+#non {
+    background-color: #999;
+    color: white;
+    cursor: not-allowed;
+}
+
+#resultat {
+    display: none;
+    margin-top: 30px;
+    animation: apparition 1s ease;
+}
+
+@keyframes apparition {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* coeurs qui tombent */
+.coeurs {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.coeur {
+    position:absolute;
+    top:-20px;
+    width:15px;
+    height:15px;
+    background:#ff4d88;
+    transform: rotate(45deg);
+    animation: tomber linear infinite;
+}
+
+.coeur::before,
+.coeur::after{
+    content:"";
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:#ff4d88;
+    border-radius:50%;
+}
+
+.coeur::before{
+    top:-7px;
+    left:0;
+}
+
+.coeur::after{
+    left:-7px;
+    top:0;
+}
+
+@keyframes tomber{
+    to{
+        transform:translateY(110vh) rotate(45deg);
+    }
+}
+
+/* téléphone */
+@media (max-width:480px){
+h1 {font-size:22px;}
+button{
+    width:85%;
+    font-size:24px;
+}
+}
